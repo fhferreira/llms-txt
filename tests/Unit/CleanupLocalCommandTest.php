@@ -56,7 +56,8 @@ final class CleanupLocalCommandTest extends TestCase
         $cmd->setLaravel($app);
 
         $console = new Application();
-        $console->add($cmd);
+        // Symfony Console 7.4 renamed add() to addCommand(), and 8.0 (Laravel 13) removed add().
+        method_exists($console, 'addCommand') ? $console->addCommand($cmd) : $console->add($cmd);
 
         return new CommandTester($console->find('llms:cleanup-local'));
     }
